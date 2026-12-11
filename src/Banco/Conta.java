@@ -13,6 +13,8 @@ public class Conta {
         this.tipodeconta = tipodeconta;
         this.agencia = agencia;
 
+
+
         if (saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("O saldo inicial não pode ser negativo ou nulo.");
         }
