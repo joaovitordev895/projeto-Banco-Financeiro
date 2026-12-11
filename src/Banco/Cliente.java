@@ -11,6 +11,13 @@ public class Cliente {
     private int numerodocliente;
 
     public Cliente(String nome, String email, String cpf, int numerodocliente) {
+        validarTextoObrigatorio(nome, "O nome");
+        validarTextoObrigatorio(email, "O email");
+        validarTextoObrigatorio(cpf, "O CPF");
+        if (numerodocliente <= 0) {
+            throw new IllegalArgumentException("O número do cliente deve ser positivo.");
+        }
+
         this.nome = nome;
         this.email = email;
         this.cpf = cpf;
@@ -20,6 +27,13 @@ public class Cliente {
     private final List<Conta> contas = new ArrayList<>();
 
     public void adicionarConta(Conta conta) {
+        if (conta == null) {
+            throw new IllegalArgumentException("A conta não pode ser nula.");
+        }
+        if (buscarConta(conta.getNumConta()) != null) {
+            throw new IllegalArgumentException("O cliente já possui uma conta com esse número.");
+        }
+
         contas.add(conta);
     }
 
@@ -40,11 +54,18 @@ public class Cliente {
         return null;
     }
 
+    private void validarTextoObrigatorio(String valor, String campo) {
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException(campo + " não pode ser nulo ou vazio.");
+        }
+    }
+
     public String getNome() {
         return nome;
     }
 
     public void setNome(String nome) {
+        validarTextoObrigatorio(nome, "O nome");
         this.nome = nome;
     }
 
@@ -53,6 +74,7 @@ public class Cliente {
     }
 
     public void setEmail(String email) {
+        validarTextoObrigatorio(email, "O email");
         this.email = email;
     }
 
