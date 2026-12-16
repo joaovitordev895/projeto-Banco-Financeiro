@@ -13,12 +13,20 @@ public class Banco {
         if (buscarCliente(cliente.getNumerodocliente()) != null) {
             throw new IllegalArgumentException("Já existe um cliente com esse número.");
         }
-
+        for (Cliente clienteExistente : clientes) {
+            if (clienteExistente.getCpf().equals(cliente.getCpf())) {
+                throw new IllegalArgumentException("Já existe um cliente com esse CPF.");
+            }
+        }
         clientes.add(cliente);
     }
 
     public boolean removerCliente(int numero) {
-        return clientes.removeIf(cliente -> cliente.getNumerodocliente() == numero);
+        Cliente cliente = buscarCliente(numero);
+        if (cliente == null) {
+            throw new IllegalArgumentException("Não existe um cliente com esse número.");
+        }
+        return clientes.remove(cliente);
     }
 
     public List<Cliente> listarClientes() {

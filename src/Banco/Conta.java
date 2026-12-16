@@ -1,33 +1,29 @@
 package Banco;
+
 import java.math.BigDecimal;
 
 public class Conta {
     private int numConta;
     private BigDecimal saldo;
-    private String tipodeconta;
+    private String tipoDeConta;
     private int agencia;
 
-    public Conta(int numConta, BigDecimal saldo, String tipodeconta, int agencia) {
-        this.numConta = numConta;
-        this.saldo = saldo;
-        this.tipodeconta = tipodeconta;
-        this.agencia = agencia;
-
-
-
+    public Conta(int numConta, BigDecimal saldo, String tipoDeConta, int agencia) {
         if (saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("O saldo inicial não pode ser negativo ou nulo.");
         }
-
         if (agencia <= 0) {
             throw new IllegalArgumentException("O número da agência deve ser positivo.");
         }
+        if (numConta <= 0) {
+            throw new IllegalArgumentException("O número da conta deve ser positivo.");
+        }
 
-if (numConta <= 0){
-    throw new IllegalArgumentException("O número da conta deve ser positivo.");
-}
+        this.numConta = numConta;
+        this.saldo = saldo;
+        this.tipoDeConta = tipoDeConta;
+        this.agencia = agencia;
     }
-
 
     public void depositar(BigDecimal valor) {
         validarValorPositivo(valor);
@@ -39,7 +35,6 @@ if (numConta <= 0){
         if (saldo.compareTo(valor) < 0) {
             return false;
         }
-
         saldo = saldo.subtract(valor);
         return true;
     }
@@ -52,12 +47,10 @@ if (numConta <= 0){
         if (contaDestino == this) {
             throw new IllegalArgumentException("Não é possível transferir para a mesma conta.");
         }
-
         validarValorPositivo(valor);
-        if ( saldo.compareTo(valor) < 0) {
+        if (saldo.compareTo(valor) < 0) {
             return false;
         }
-
         saldo = saldo.subtract(valor);
         contaDestino.depositar(valor);
         return true;
@@ -69,20 +62,18 @@ if (numConta <= 0){
 
     private void validarValorPositivo(BigDecimal valor) {
         if (valor == null || (valor.compareTo(BigDecimal.ZERO) <= 0)) {
-            throw new IllegalArgumentException("O valor deve ser positivo, e não nulo.");
+            throw new IllegalArgumentException("O valor deve ser positivo e não nulo.");
         }
     }
-
 
     public int getNumConta() {
         return numConta;
     }
 
     public void setNumConta(int numConta) {
-        if(numConta <= 0) {
+        if (numConta <= 0) {
             throw new IllegalArgumentException("O número da conta deve ser positivo.");
         }
-
         this.numConta = numConta;
     }
 
@@ -91,19 +82,18 @@ if (numConta <= 0){
     }
 
     public void setSaldo(BigDecimal saldo) {
-
-    if (saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0) {
-    throw new IllegalArgumentException("O saldo não pode ser negativo ou nulo.");
+        if (saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("O saldo não pode ser negativo ou nulo.");
         }
         this.saldo = saldo;
     }
 
-    public String getTipodeconta() {
-        return tipodeconta;
+    public String getTipoDeConta() {
+        return tipoDeConta;
     }
 
-    public void setTipodeconta(String tipodeconta) {
-        this.tipodeconta = tipodeconta;
+    public void setTipoDeConta(String tipoDeConta) {
+        this.tipoDeConta = tipoDeConta;
     }
 
     public int getAgencia() {

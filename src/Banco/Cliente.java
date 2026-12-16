@@ -4,16 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Cliente {
-
     private String nome;
     private String email;
-    private String cpf;
-    private int numerodocliente;
+    private final String cpf;
+    private final int numerodocliente;
+    private final List<Conta> contas = new ArrayList<>();
 
     public Cliente(String nome, String email, String cpf, int numerodocliente) {
         validarTextoObrigatorio(nome, "O nome");
-        validarTextoObrigatorio(email, "O email");
-        validarTextoObrigatorio(cpf, "O CPF");
+        validarEmail(email);
+        if (cpf == null || !cpf.matches("\\d{11}")) {
+            throw new IllegalArgumentException("O CPF deve conter exatamente 11 dígitos numéricos.");
+        }
         if (numerodocliente <= 0) {
             throw new IllegalArgumentException("O número do cliente deve ser positivo.");
         }
@@ -24,16 +26,13 @@ public class Cliente {
         this.numerodocliente = numerodocliente;
     }
 
-    private final List<Conta> contas = new ArrayList<>();
-
     public void adicionarConta(Conta conta) {
         if (conta == null) {
             throw new IllegalArgumentException("A conta não pode ser nula.");
         }
         if (buscarConta(conta.getNumConta()) != null) {
-            throw new IllegalArgumentException("O cliente já possui uma conta com esse número.");
+            throw new IllegalArgumentException("Já existe uma conta com esse número.");
         }
-
         contas.add(conta);
     }
 
@@ -60,6 +59,13 @@ public class Cliente {
         }
     }
 
+    private void validarEmail(String email) {
+        validarTextoObrigatorio(email, "O email");
+        if (!email.contains("@gmail.com")) {
+            throw new IllegalArgumentException("O email deve conter '@gmail.com'.");
+        }
+    }
+
     public String getNome() {
         return nome;
     }
@@ -74,7 +80,7 @@ public class Cliente {
     }
 
     public void setEmail(String email) {
-        validarTextoObrigatorio(email, "O email");
+        validarEmail(email);
         this.email = email;
     }
 
